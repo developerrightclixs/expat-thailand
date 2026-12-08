@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CPA-Thailand — in-home wellness visits</title>
+<meta name="description" content="Expat Thailand prototype with sample data.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+
+</head>
+<body class="ex-cpa">
+<a class="ex-skip" href="#main">Skip to content</a>
+<div class="ex-demo-bar">
+  <div class="ex-container">
+    <span>Investor prototype — all people, listings and figures are sample data. Nothing is sent or charged.</span>
+    <a href="presentation.html">View investor presentation →</a>
+  </div>
+</div>
+<header class="ex-header">
+  <div class="ex-container ex-header__in">
+    <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Thailand</em></a>
+    <nav class="ex-nav" aria-label="Main">
+      <a href="index.html" data-page="home" data-i18n="nav.home">Home</a>
+      <a href="membership.html" data-page="membership" data-i18n="nav.membership">Membership</a>
+      <a href="members.html" data-page="members" data-i18n="nav.members">Members Area</a>
+      <a href="videos.html" data-page="videos" data-i18n="nav.videos">Videos</a>
+      <a href="cpa.html" data-page="cpa" aria-current="page" data-i18n="nav.cpa">CPA-Thailand</a>
+      <a href="login.html" data-page="login" data-i18n="nav.dash">Team login</a>
+    </nav>
+    <select class="ex-lang" aria-label="Language"></select>
+    <a class="ex-btn ex-btn--sm ex-header__cta" href="membership.html" data-i18n="nav.join">Join now</a>
+    <button type="button" class="ex-burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<div class="ex-lang-note" hidden>This screen is shown in English in the prototype. Home and Membership are translated.</div>
+<main id="main">
+
+<section class="ex-page-hero">
+  <div class="ex-container">
+    <span class="ex-eyebrow">CPA-Thailand · Certified Personal Assistant</span>
+    <h1>A friendly, trained visit that helps you stay independent</h1>
+    <p>Scheduled in-home wellness and safety assessments by multilingual, trained medical technicians, designed especially for older residents who live alone.</p>
+    <div class="ex-row ex-mt"><a class="ex-btn ex-btn--light" href="#book">Book an appointment</a></div>
+  </div>
+</section>
+
+<section class="ex-section">
+  <div class="ex-container">
+    <div class="ex-head"><span class="ex-eyebrow">What we look at</span><h2>The assessment</h2><p>A report shows current status and trends over time. It is shared with family or your primary care provider only on your request and written authorisation.</p></div>
+    <div class="ex-grid ex-grid--3">
+      <div class="ex-card"><span class="ex-icon" data-icon="heart"></span><h3>Health signs</h3><p>Temperature, blood pressure, pulse, weight, breathing, sleep and medications.</p></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="home"></span><h3>Home and safety</h3><p>Environment, heat stress, mobility, emergency alert and monitoring devices.</p></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="user"></span><h3>Daily life</h3><p>Nutrition, hygiene, exercise, emotional wellbeing and family notifications.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ex-section ex-section--tint">
+  <div class="ex-container ex-split">
+    <div>
+      <span class="ex-eyebrow">Our commitments</span>
+      <h2>Trust comes first</h2>
+      <ul class="ex-list">
+        <li>No audio or video recording, for any purpose</li>
+        <li>No talk of money, investments, property or bank details. A breach ends certification.</li>
+        <li>Medical information is kept confidential</li>
+        <li>Booked online only, with a multilingual technician</li>
+      </ul>
+    </div>
+    <div class="ex-card">
+      <h3>Other services</h3>
+      <p><strong>Social support companion</strong><br>For dining, festivals, concerts and local outings with someone who knows the language and customs. ฿500 per hour, 2-hour minimum.</p>
+      <p><strong>Stress reduction and massage</strong><br>Neck, shoulder and therapeutic massage, subject to local licensing.</p>
+      <p class="ex-note">CPA-Thailand is not a substitute for care by a licensed doctor, nurse or other qualified clinician. In an emergency in Thailand call 1669.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ex-section" id="book">
+  <div class="ex-container" style="max-width:760px">
+    <div class="ex-head ex-head--center"><span class="ex-eyebrow">Demo booking</span><h2>Book an appointment</h2></div>
+    <form class="ex-card" id="booking" novalidate>
+      <label class="ex-field"><span>Service</span>
+        <select class="ex-input" name="service">
+          <option>Wellness and safety assessment</option>
+          <option>Social support companion (2 hours · ฿1,000)</option>
+          <option>Stress reduction and massage</option>
+        </select>
+      </label>
+      <div class="ex-grid ex-grid--2">
+        <label class="ex-field"><span>Region</span><select class="ex-input" name="region" id="cpa-region"></select></label>
+        <label class="ex-field"><span>Preferred language</span><select class="ex-input" name="language"><option>English</option><option>ไทย</option><option>中文</option><option>Español</option><option>Português</option><option>Русский</option></select></label>
+      </div>
+      <label class="ex-field"><span>Date</span><input class="ex-input" type="date" name="date" id="cpa-date"></label>
+      <span class="ex-label">Time</span>
+      <div class="ex-slots" id="slots" role="group" aria-label="Time"></div>
+      <label class="ex-field"><span>Name</span><input class="ex-input" name="name" placeholder="Sample name only" autocomplete="off"></label>
+      <p class="ex-error" role="alert" id="booking-error"></p>
+      <button class="ex-btn ex-btn--block">Confirm booking (demo)</button>
+      <p class="ex-mt ex-center">Please do not enter real medical or personal details in this prototype.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="ex-footer">
+  <div class="ex-container ex-footer__grid">
+    <div>
+      <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Thailand</em></a>
+      <p data-i18n="footer.about">A multilingual hub for longer-stay foreign residents in Thailand.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.explore">Explore</h4>
+      <ul>
+        <li><a href="membership.html" data-i18n="nav.membership">Membership</a></li>
+        <li><a href="members.html" data-i18n="nav.members">Members Area</a></li>
+        <li><a href="videos.html" data-i18n="nav.videos">Videos</a></li>
+        <li><a href="cpa.html">CPA-Thailand</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.countries">Countries</h4>
+      <ul>
+        <li><a href="index.html">Expat Thailand</a></li>
+        <li><a href="vietnam.html">Expat Vietnam</a></li>
+        <li><a href="philippines.html">Expat Philippines</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.contact">Contact</h4>
+      <ul>
+        <li>Expat International, LLC</li>
+        <li>825 21st Street NW, #910<br>Washington, DC 20006</li>
+        <li><a href="tel:+12029098540">(202) 909-8540</a></li>
+        <li>www.Expat-Thailand.org</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex-footer__legal">
+    <div class="ex-container">
+      <p>Information on this site is for general reference only and is not a basis for substantive decisions. It may be incomplete or out of date; corrections are welcome.</p>
+      <div class="ex-row">
+        <span>© 2026 Expat International, LLC. All rights reserved. · <button type="button" class="ex-linkbtn" data-reset>Reset demo</button></span>
+        <span class="ex-credit">Designed and Developed by <a href="https://premiumwebagency.com/" target="_blank" rel="noopener">Premium Web Agency</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/cpa.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Regional Director dashboard — Expat Thailand</title>
+<meta name="description" content="Expat Thailand prototype with sample data.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="ex-admin">
+<a class="ex-skip" href="#main">Skip to content</a>
+<div class="ex-shell">
+  <aside class="ex-side">
+    <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="34" height="34">Expat <em>Thailand</em></a>
+    <nav aria-label="Dashboard">
+      <a href="dashboard-analytics.html" data-page="analytics"><span data-icon="globe"></span>Website statistics</a>
+      <a href="dashboard-hq.html" data-page="hq"><span data-icon="chart"></span>Master (HQ)</a>
+      <a href="dashboard-director.html" data-page="director" aria-current="page"><span data-icon="user"></span>Regional Director</a>
+      <a href="index.html"><span data-icon="home"></span>View website</a>
+    </nav>
+    <p class="ex-side__note">Sample data for a year-one scenario. Not a forecast.<br><button type="button" class="ex-linkbtn" data-reset>Reset demo</button></p>
+  </aside>
+  <div class="ex-main">
+    <main id="main">
+
+<div class="ex-top">
+  <div><h1 id="title">Regional Director dashboard</h1><p id="subtitle"></p></div>
+  <select class="ex-input" id="region" aria-label="Region (demo switch)"></select>
+</div>
+<div class="ex-kpis" id="kpis"></div>
+<div class="ex-cols">
+  <section class="ex-box"><h2>Region income</h2><p>Monthly, Thai baht, by source</p><div id="income"></div>
+    <details class="ex-data"><summary>Show table</summary><div class="ex-table-wrap" id="income-table"></div></details></section>
+  <section class="ex-box">
+    <h2>Post local update</h2><p>Appears on the public home page for your region (in this browser).</p>
+    <form id="update-form" novalidate>
+      <label class="ex-field"><span>Headline</span><input class="ex-input" name="title" maxlength="80" autocomplete="off"></label>
+      <label class="ex-field"><span>Update</span><textarea class="ex-input" name="body" maxlength="280"></textarea></label>
+      <p class="ex-error" id="update-error" role="alert"></p>
+      <button class="ex-btn ex-btn--block">Publish update</button>
+    </form>
+  </section>
+</div>
+<div class="ex-cols ex-cols--even">
+  <section class="ex-box"><h2>Members</h2><p>Most recent sign-ups and renewals</p><div class="ex-table-wrap" id="members"></div></section>
+  <section class="ex-box"><h2>Published updates</h2><p><a href="index.html#regions">See them on the public site →</a></p><div id="updates"></div></section>
+</div>
+<section class="ex-box"><h2>CPA appointment requests</h2><p>Bookings made on the CPA-Thailand page appear here.</p><div class="ex-table-wrap" id="bookings"></div></section>
+    </main>
+    <footer class="ex-admin-footer">
+      <span>© 2026 Expat International, LLC · Prototype, sample data only</span>
+      <span class="ex-credit">Designed and Developed by <a href="https://premiumwebagency.com/" target="_blank" rel="noopener">Premium Web Agency</a></span>
+    </footer>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/ledger.js"></script>
+<script src="assets/js/director.js"></script>
+</body>
+</html>

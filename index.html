@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Expat Thailand — live in Thailand with confidence</title>
+<meta name="description" content="Multilingual hub for longer-stay foreign residents in Thailand: five regions, six languages, member services and videos.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+
+</head>
+<body class="" data-translated="true">
+<a class="ex-skip" href="#main">Skip to content</a>
+<div class="ex-demo-bar">
+  <div class="ex-container">
+    <span>Investor prototype — all people, listings and figures are sample data. Nothing is sent or charged.</span>
+    <a href="presentation.html">View investor presentation →</a>
+  </div>
+</div>
+<header class="ex-header">
+  <div class="ex-container ex-header__in">
+    <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Thailand</em></a>
+    <nav class="ex-nav" aria-label="Main">
+      <a href="index.html" data-page="home" aria-current="page" data-i18n="nav.home">Home</a>
+      <a href="membership.html" data-page="membership" data-i18n="nav.membership">Membership</a>
+      <a href="members.html" data-page="members" data-i18n="nav.members">Members Area</a>
+      <a href="videos.html" data-page="videos" data-i18n="nav.videos">Videos</a>
+      <a href="cpa.html" data-page="cpa" data-i18n="nav.cpa">CPA-Thailand</a>
+      <a href="login.html" data-page="login" data-i18n="nav.dash">Team login</a>
+    </nav>
+    <select class="ex-lang" aria-label="Language"></select>
+    <a class="ex-btn ex-btn--sm ex-header__cta" href="membership.html" data-i18n="nav.join">Join now</a>
+    <button type="button" class="ex-burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<div class="ex-lang-note" hidden>This screen is shown in English in the prototype. Home and Membership are translated.</div>
+<main id="main">
+
+<section class="ex-hero">
+  <div class="ex-container">
+    <span class="ex-eyebrow" data-i18n="hero.eyebrow">The multilingual hub for longer-stay residents</span>
+    <h1 data-i18n="hero.title">Live in Thailand with confidence</h1>
+    <p class="ex-lead" data-i18n="hero.text">Trusted local information, useful services and a member community across five regions and six languages.</p>
+    <div class="ex-row">
+      <a class="ex-btn ex-btn--accent" href="membership.html" data-i18n="hero.join">See membership plans</a>
+      <a class="ex-btn ex-btn--ghost" href="video.html" data-i18n="hero.watch">Watch a sample video</a>
+    </div>
+    <div class="ex-selector">
+      <label>
+        <span class="ex-label" data-i18n="hero.select">Choose your region</span>
+        <select class="ex-input" id="region-select"></select>
+      </label>
+      <button type="button" class="ex-btn" id="region-go" data-i18n="hero.explore">Explore region</button>
+    </div>
+  </div>
+</section>
+
+<div class="ex-stats">
+  <div class="ex-container ex-stats__in">
+    <div class="ex-stat"><b>5</b><span data-i18n="stat.regions">regional centres</span></div>
+    <div class="ex-stat"><b>6</b><span data-i18n="stat.languages">languages</span></div>
+    <div class="ex-stat"><b>70+</b><span data-i18n="stat.topics">information topics</span></div>
+    <div class="ex-stat"><b>3</b><span data-i18n="stat.countries">countries planned</span></div>
+  </div>
+</div>
+
+<section class="ex-section" id="regions">
+  <div class="ex-container">
+    <div class="ex-head">
+      <span class="ex-eyebrow" data-i18n="regions.eyebrow">Five regions</span>
+      <h2 data-i18n="regions.title">Local knowledge, city by city</h2>
+      <p data-i18n="regions.text">Each region has a Director of Member Affairs who posts current local updates.</p>
+    </div>
+    <div class="ex-regions" id="region-cards"></div>
+    <div class="ex-panel" id="region-panel" aria-live="polite">
+      <div id="region-info"></div>
+      <div>
+        <h3 data-i18n="regions.updates">Local updates</h3>
+        <div id="region-updates"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ex-section ex-section--soft">
+  <div class="ex-container">
+    <div class="ex-head ex-head--center">
+      <span class="ex-eyebrow" data-i18n="benefits.eyebrow">Member benefits</span>
+      <h2 data-i18n="benefits.title">Everything you need after you arrive</h2>
+    </div>
+    <div class="ex-grid ex-grid--4">
+      <a class="ex-card ex-card--hover" href="members.html?c=rentals"><span class="ex-icon" data-icon="home"></span><h3 data-i18n="b1.title">Rentals</h3><p data-i18n="b1.text">Condos and houses, listed by region.</p></a>
+      <a class="ex-card ex-card--hover" href="members.html?c=services"><span class="ex-icon" data-icon="tool"></span><h3 data-i18n="b2.title">Local services</h3><p data-i18n="b2.text">Professional and trade services from local businesses.</p></a>
+      <a class="ex-card ex-card--hover" href="members.html?c=classifieds"><span class="ex-icon" data-icon="tag"></span><h3 data-i18n="b3.title">Classifieds</h3><p data-i18n="b3.text">Buy, sell and trade with other members.</p></a>
+      <a class="ex-card ex-card--hover" href="members.html?c=pets"><span class="ex-icon" data-icon="paw"></span><h3 data-i18n="b4.title">Pets &amp; vets</h3><p data-i18n="b4.text">Clinics and pet care you can reach.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="ex-section">
+  <div class="ex-container ex-split">
+    <a class="ex-media ex-thumb" href="video.html" aria-label="Open sample video"><img src="assets/img/photos/region-huahin.jpg" alt="Fishing boat on Hua Hin beach"></a>
+    <div>
+      <span class="ex-eyebrow" data-i18n="video.eyebrow">Video library</span>
+      <h2 data-i18n="video.title">Short videos, captioned in your language</h2>
+      <p data-i18n="video.text">Off-screen narration with synchronised captions, built to be translated.</p>
+      <a class="ex-btn" href="videos.html" data-i18n="video.cta">Open the video library</a>
+    </div>
+  </div>
+</section>
+
+<section class="ex-section ex-section--tint">
+  <div class="ex-container ex-split">
+    <div>
+      <span class="ex-eyebrow" data-i18n="cpa.eyebrow">A connected service</span>
+      <h2 data-i18n="cpa.title">CPA-Thailand: in-home wellness visits</h2>
+      <p data-i18n="cpa.text">Trained, multilingual medical technicians assess wellbeing and safety at home. Not a substitute for medical care.</p>
+      <a class="ex-btn" href="cpa.html" data-i18n="cpa.cta">Book an assessment</a>
+    </div>
+    <div class="ex-grid ex-grid--2">
+      <div class="ex-card"><span class="ex-icon" data-icon="heart"></span><h3>Wellness check</h3></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="shield"></span><h3>Home safety</h3></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="user"></span><h3>Companionship</h3></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="chart"></span><h3>Trend reports</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="ex-section ex-section--dark">
+  <div class="ex-container ex-grid ex-grid--2">
+    <div class="ex-card"><span class="ex-icon" data-icon="briefcase"></span><h3 data-i18n="biz.title">For local businesses</h3><p data-i18n="biz.text">Reach settled, longer-stay customers who support independent local businesses.</p></div>
+    <div class="ex-card"><span class="ex-icon" data-icon="globe"></span><h3 data-i18n="rd.title">For Regional Directors</h3><p data-i18n="rd.text">Publish from any laptop. Income grows with your region.</p></div>
+  </div>
+  <div class="ex-container ex-center ex-mt">
+    <h2 data-i18n="cta.title">Ready for life in Thailand?</h2>
+    <a class="ex-btn ex-btn--accent" href="membership.html" data-i18n="nav.join">Join now</a>
+  </div>
+</section>
+</main>
+<footer class="ex-footer">
+  <div class="ex-container ex-footer__grid">
+    <div>
+      <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Thailand</em></a>
+      <p data-i18n="footer.about">A multilingual hub for longer-stay foreign residents in Thailand.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.explore">Explore</h4>
+      <ul>
+        <li><a href="membership.html" data-i18n="nav.membership">Membership</a></li>
+        <li><a href="members.html" data-i18n="nav.members">Members Area</a></li>
+        <li><a href="videos.html" data-i18n="nav.videos">Videos</a></li>
+        <li><a href="cpa.html">CPA-Thailand</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.countries">Countries</h4>
+      <ul>
+        <li><a href="index.html">Expat Thailand</a></li>
+        <li><a href="vietnam.html">Expat Vietnam</a></li>
+        <li><a href="philippines.html">Expat Philippines</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.contact">Contact</h4>
+      <ul>
+        <li>Expat International, LLC</li>
+        <li>825 21st Street NW, #910<br>Washington, DC 20006</li>
+        <li><a href="tel:+12029098540">(202) 909-8540</a></li>
+        <li>www.Expat-Thailand.org</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex-footer__legal">
+    <div class="ex-container">
+      <p>Information on this site is for general reference only and is not a basis for substantive decisions. It may be incomplete or out of date; corrections are welcome.</p>
+      <div class="ex-row">
+        <span>© 2026 Expat International, LLC. All rights reserved. · <button type="button" class="ex-linkbtn" data-reset>Reset demo</button></span>
+        <span class="ex-credit">Designed and Developed by <a href="https://premiumwebagency.com/" target="_blank" rel="noopener">Premium Web Agency</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

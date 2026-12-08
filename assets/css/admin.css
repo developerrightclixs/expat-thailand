@@ -1,0 +1,86 @@
+/* Back-office styles. In WordPress these become a custom admin page or a protected front-end template. */
+.ex-admin { background: #f4f6f7; }
+.ex-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.ex-side { background: #082a35; color: #a9c0c7; padding: 22px 16px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 26px; }
+.ex-side .ex-logo { color: #fff; font-size: 1rem; }
+.ex-side .ex-logo em { color: var(--ex-accent); }
+.ex-side nav { display: flex; flex-direction: column; gap: 4px; }
+.ex-side nav a { display: flex; align-items: center; gap: 11px; color: #cfe0e4; font-weight: 600; font-size: .9rem; padding: 11px 12px; border-radius: 10px; }
+.ex-side nav a:hover, .ex-side nav a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff; text-decoration: none; }
+.ex-side nav span { width: 19px; height: 19px; }
+.ex-side nav svg { width: 19px; height: 19px; }
+.ex-side__note { margin-top: auto; font-size: .78rem; }
+.ex-main { display: flex; flex-direction: column; min-width: 0; }
+.ex-main main { padding: 28px 30px; flex: 1; }
+.ex-admin-footer { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; padding: 18px 30px; font-size: .8rem; border-top: 1px solid #e1e5e7; background: #fff; }
+.ex-admin-footer a { font-weight: 800; }
+.ex-top { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.ex-top h1 { font-size: 1.55rem; margin: 0; }
+.ex-top p { margin: 0; font-size: .9rem; }
+.ex-top .ex-input { width: auto; min-width: 190px; }
+.ex-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.ex-kpi { background: #fff; border: 1px solid #e1e5e7; border-radius: 14px; padding: 18px 20px; }
+.ex-kpi span { display: block; font-size: .8rem; font-weight: 700; }
+.ex-kpi b { display: block; font-size: 1.7rem; color: var(--ex-heading); line-height: 1.3; }
+.ex-kpi small { font-size: .78rem; color: #5f7077; }
+.ex-cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+.ex-cols--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ex-box { background: #fff; border: 1px solid #e1e5e7; border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; min-width: 0; }
+.ex-cols > .ex-box { margin-bottom: 0; }
+.ex-box h2 { font-size: 1rem; margin: 0 0 2px; letter-spacing: 0; }
+.ex-box > p { font-size: .82rem; margin-bottom: 14px; }
+.ex-table-wrap { overflow-x: auto; }
+.ex-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.ex-table th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #5f7077; padding: 8px 10px; border-bottom: 1px solid #e1e5e7; }
+.ex-table td { padding: 10px; border-bottom: 1px solid #eef1f2; color: var(--ex-heading); }
+.ex-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-table tfoot td { font-weight: 800; border-top: 2px solid #d5dbde; }
+details.ex-data { margin-top: 12px; font-size: .84rem; }
+details.ex-data summary { cursor: pointer; font-weight: 700; color: var(--ex-secondary); }
+
+/* Charts (hand-built SVG, no library) */
+.ex-chart { position: relative; }
+.ex-chart svg { width: 100%; height: auto; overflow: visible; }
+.ex-chart text { font: 600 12px var(--ex-font); fill: #5f7077; }
+.ex-chart .grid { stroke: #e8ebed; stroke-width: 1; }
+.ex-chart .hit { fill: transparent; cursor: crosshair; }
+.ex-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; font-weight: 600; margin-bottom: 10px; color: var(--ex-heading); }
+.ex-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.ex-tip { position: absolute; z-index: 5; pointer-events: none; background: #10262e; color: #fff; font-size: .78rem; line-height: 1.5; padding: 8px 11px; border-radius: 8px; white-space: nowrap; }
+.ex-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px 12px; align-items: center; font-size: .84rem; color: var(--ex-heading); }
+.ex-bars .track { height: 14px; }
+.ex-bars .track i { display: block; height: 100%; min-width: 3px; background: #257de0; border-radius: 0 4px 4px 0; }
+.ex-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+.ex-stack { display: flex; gap: 2px; height: 22px; margin-bottom: 14px; }
+.ex-stack i { display: block; height: 100%; }
+.ex-stack i:last-child { border-radius: 0 4px 4px 0; }
+
+/* Franchise tree */
+.ex-tree { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.ex-node { border: 1px solid #d5dbde; border-radius: 10px; padding: 10px 14px; background: #fff; font-size: .82rem; }
+.ex-node strong { display: block; color: var(--ex-heading); }
+.ex-node--top { background: var(--ex-primary); color: #cfe0e4; border-color: var(--ex-primary); }
+.ex-node--top strong { color: #fff; }
+.ex-branches { display: grid; grid-template-columns: 2fr 3fr; gap: 14px; width: 100%; }
+.ex-branch { background: #f4f6f7; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ex-leaves { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.ex-leaves .ex-node { padding: 8px 4px; }
+
+/* Revenue split editor */
+.ex-split-edit input { width: 64px; font: 600 .86rem var(--ex-font); padding: 6px 8px; border: 1px solid #d5dbde; border-radius: 8px; text-align: right; }
+
+@media (max-width: 1100px) {
+  .ex-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-cols, .ex-cols--even { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+  .ex-shell { grid-template-columns: minmax(0, 1fr); }
+  .ex-side { position: static; height: auto; gap: 14px; }
+  .ex-side nav { flex-direction: row; flex-wrap: wrap; }
+  .ex-side__note { margin: 0; }
+  .ex-main main { padding: 20px 16px; }
+  .ex-branches { grid-template-columns: 1fr; }
+  .ex-leaves { grid-auto-flow: row; }
+}
+
+@media (min-width: 801px) { .ex-shell { background: linear-gradient(90deg, #082a35 248px, transparent 248px); } }
