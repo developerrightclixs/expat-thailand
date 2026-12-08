@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Team login (demo) — Expat Thailand</title>
+<title>Sign in (demo) — Expat Thailand</title>
 <meta name="description" content="Expat Thailand prototype with sample data.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -18,6 +20,7 @@
 <div class="ex-demo-bar">
   <div class="ex-container">
     <span>Investor prototype — all people, listings and figures are sample data. Nothing is sent or charged.</span>
+    <span class="ex-session"></span>
     <a href="presentation.html">View investor presentation →</a>
   </div>
 </div>
@@ -42,16 +45,34 @@
 
 <section class="ex-page-hero">
   <div class="ex-container">
-    <span class="ex-eyebrow">Back office</span>
-    <h1>Choose a demo view</h1>
-    <p>No password is needed in the prototype. The live site will use individual accounts with two-step verification and role-based access.</p>
+    <span class="ex-eyebrow">Demo sign-in</span>
+    <h1>Choose a demo account</h1>
+    <p>Pick a role to see what it can access. There is no password because this prototype has no server.</p>
   </div>
 </section>
 <section class="ex-section ex-section--soft">
-  <div class="ex-container ex-grid ex-grid--3">
-    <div class="ex-card ex-card--hover ex-role"><span class="ex-icon" data-icon="chart"></span><h3>Master (HQ)</h3><p>Income by region, each person's share and the franchise structure.</p><a class="ex-btn" href="dashboard-hq.html">Open HQ dashboard</a></div>
-    <div class="ex-card ex-card--hover ex-role"><span class="ex-icon" data-icon="user"></span><h3>Regional Director</h3><p>Your region's income, members and bookings. Post local updates.</p><a class="ex-btn" href="dashboard-director.html">Open Director dashboard</a></div>
-    <div class="ex-card ex-card--hover ex-role"><span class="ex-icon" data-icon="globe"></span><h3>Website statistics</h3><p>Visitors, languages, countries, devices, top pages and signup funnel.</p><a class="ex-btn" href="dashboard-analytics.html">Open statistics</a></div>
+  <div class="ex-container">
+    <p class="ex-notice" id="reason" role="alert" hidden></p>
+    <div class="ex-grid ex-grid--3">
+      <form class="ex-card ex-role" data-login="hq">
+        <span class="ex-icon" data-icon="chart"></span><h3>Master (HQ)</h3>
+        <p>All regions, revenue shares, reports, website statistics and video review.</p>
+        <button class="ex-btn">Sign in as HQ</button>
+      </form>
+      <form class="ex-card ex-role" data-login="director">
+        <span class="ex-icon" data-icon="user"></span><h3>Regional Director</h3>
+        <p>One region only: income, members, bookings, local updates and your share.</p>
+        <label class="ex-field" style="width:100%"><span>Director account</span><select class="ex-input" id="director-account" name="account"></select></label>
+        <button class="ex-btn">Sign in as Director</button>
+      </form>
+      <form class="ex-card ex-role" data-login="member">
+        <span class="ex-icon" data-icon="home"></span><h3>Member</h3>
+        <p>Members Area. Paid members can post; free-trial members can browse and ask for charity assistance.</p>
+        <label class="ex-field" style="width:100%"><span>Member account</span><select class="ex-input" id="member-account" name="account"></select></label>
+        <button class="ex-btn">Sign in as member</button>
+      </form>
+    </div>
+    <p class="ex-note ex-mt"><strong>Not real security.</strong> These sign-ins only demonstrate roles. A live site needs server-side accounts, passwords, two-step verification and permission checks. Do not enter real personal information anywhere in this prototype.</p>
   </div>
 </section>
 </main>
@@ -99,8 +120,8 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/core.js"></script>
+<script src="assets/js/login.js"></script>
 </body>
 </html>

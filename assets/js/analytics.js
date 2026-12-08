@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
+  if (!window.EXAuth.can('analytics.view')) return;
   const { $ } = window.EX;
   const { analytics: a, months } = window.EXData;
   const charts = window.EXCharts;
@@ -14,6 +15,18 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Video views', num(a.videoViews), 'Captioned in 6 languages'],
     ['Average visit', a.avgSession, 'Time on site'],
   ].map(([label, value, note]) => `<div class="ex-kpi"><span>${label}</span><b>${value}</b><small>${note}</small></div>`).join('');
+
+  $('#export').addEventListener('click', () => {
+    const block = (title, head, rows) => [[title], head].concat(rows, [[]]);
+    window.EXReports.download('website-statistics', [].concat(
+      block('Monthly visitors', ['Month', 'Visitors'], months.map((m, i) => [m, a.visitors[i]])),
+      block('Languages', ['Language', '% of visits'], a.languages),
+      block('Countries', ['Country', '% of visits'], a.countries),
+      block('Devices', ['Device', '% of visits'], a.devices),
+      block('Signup funnel', ['Stage', 'People'], a.funnel),
+      block('Top pages', ['Page', 'Views', 'Average time'], a.pages),
+    ));
+  });
 
   charts.line($('#visitors'), months, a.visitors, (v) => `${num(v)} visitors`, 'Monthly visitors, January to December');
   $('#visitors-table').innerHTML = `<table class="ex-table"><thead><tr><th>Month</th><th class="num">Visitors</th></tr></thead><tbody>${months.map((m, i) => `<tr><td>${m}</td><td class="num">${num(a.visitors[i])}</td></tr>`).join('')}</tbody></table>`;

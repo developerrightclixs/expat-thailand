@@ -50,7 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
           data.plan = f.get('plan');
           data.pay = f.get('pay');
           const record = { name: data.name, region: data.region, plan: plans[data.plan].short };
-          store.set('member', record);
+          window.EXAuth.signIn(Object.assign({ id: `signup-${Date.now()}`, role: data.plan === 'free' ? 'trial' : 'member' }, record));
+          window.EX.showSession();
           store.set('region', data.region);
           store.set('signups', [record].concat(store.get('signups', [])).slice(0, 20));
           step = 2;

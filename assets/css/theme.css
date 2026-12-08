@@ -261,3 +261,30 @@ textarea.ex-input { min-height: 110px; resize: vertical; }
 
 a.ex-card { color: var(--ex-text); }
 a.ex-card:hover { text-decoration: none; }
+
+/* ---------- Members, sign-in and forms (phase 3) ---------- */
+.ex-demo-bar .ex-linkbtn { color: var(--ex-accent); font-weight: 700; }
+.ex-session strong { color: #fff; }
+.ex-notice { background: #fff6e3; color: #5d4208; border: 1px solid #f1dcae; border-radius: var(--ex-radius-sm); padding: 13px 16px; font-weight: 600; font-size: .92rem; }
+.ex-tabs { margin-bottom: 20px; align-items: center; }
+.ex-tabs a.ex-filter { text-decoration: none; }
+.ex-check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--ex-heading); margin: 0; cursor: pointer; }
+.ex-check input { margin-top: 5px; accent-color: var(--ex-secondary); }
+.ex-check--inline { align-items: center; font-weight: 700; font-size: .85rem; }
+.ex-check--inline input { margin: 0; }
+form .ex-field:has(+ [data-error]) { margin-bottom: 0; }
+.ex-role .ex-field { margin-bottom: 14px; }
+form .ex-field small { display: block; margin-top: 4px; font-size: .78rem; }
+form [data-error] { margin: 2px 0 8px; min-height: .8em; }
+.ex-input[aria-invalid="true"] { border-color: #b3261e; }
+.ex-btn--danger { background: #b3261e; }
+.ex-btn--on-dark { color: #fff; border-color: rgba(255, 255, 255, .5); }
+.ex-success-text { color: #0c6b4f; font-weight: 700; }
+.ex-listing__art--icon { display: grid; place-items: center; color: #fff; font-size: 2rem; background: linear-gradient(135deg, #0e7c72, #0b3d4c); }
+.ex-listing__art--icon svg { width: 44px; height: 44px; }
+.ex-listing__body h3, .ex-listing__body p, .ex-modal__box h3, .ex-modal__box p { overflow-wrap: anywhere; }
+.ex-update--boxed { border: 1px solid var(--ex-line); }
+.ex-video-el { width: 100%; max-height: 55vh; background: #000; border-radius: var(--ex-radius-sm); }
+.ex-split--top { align-items: start; }
+button.ex-progress { border: 0; padding: 0; height: 10px; cursor: pointer; }
+.ex-controls button.ex-progress { background: rgba(255, 255, 255, .2); padding: 0; }

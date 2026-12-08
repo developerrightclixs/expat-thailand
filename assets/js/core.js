@@ -78,7 +78,7 @@ window.EX = (function () {
     toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
   }
 
-  function modal(html) {
+  function modal(html, onClose) {
     const opener = document.activeElement;
     const wrap = document.createElement('div');
     wrap.className = 'ex-modal' + (document.body.classList.contains('ex-cpa') ? ' ex-cpa' : '');
@@ -86,6 +86,7 @@ window.EX = (function () {
     const close = () => {
       wrap.remove();
       document.removeEventListener('keydown', onKey);
+      if (onClose) onClose();
       if (opener && opener.focus) opener.focus();
     };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -96,7 +97,34 @@ window.EX = (function () {
     return { el: wrap, body: $('.ex-modal__body', wrap), close };
   }
 
+  /* ----- Session indicator and sign out (demo sign-in, see auth.js) ----- */
+  function showSession() {
+    const s = window.EXAuth.session();
+    $$('.ex-session').forEach((el) => {
+      el.innerHTML = s ? `Demo sign-in: <strong>${esc(s.name)}</strong> (${window.EXAuth.roleNames[s.role]}) · <button type="button" class="ex-linkbtn" data-signout>Sign out</button>` : '';
+    });
+    $$('[data-perm]').forEach((el) => { el.hidden = !window.EXAuth.can(el.dataset.perm); });
+  }
+
+  function resetDemo() {
+    store.reset();
+    window.EXAuth.signOut();
+    try { sessionStorage.clear(); } catch (e) { /* nothing to clear */ }
+    const reload = () => location.reload();
+    if (!window.indexedDB) { reload(); return; }
+    const request = indexedDB.deleteDatabase('ex_demo_videos');
+    request.onsuccess = request.onerror = request.onblocked = reload;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-signout]')) {
+      window.EXAuth.signOut();
+      location.replace('login.html?reason=signedout');
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', () => {
+    showSession();
     const select = $('.ex-lang');
     const lang = store.get('lang', 'en');
     if (select) {
@@ -118,9 +146,9 @@ window.EX = (function () {
         burger.setAttribute('aria-expanded', open);
       });
     }
-    $$('[data-reset]').forEach((b) => b.addEventListener('click', () => { store.reset(); location.reload(); }));
+    $$('[data-reset]').forEach((b) => b.addEventListener('click', resetDemo));
     $$('[data-toast]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); toast(b.dataset.toast); }));
   });
 
-  return { store, $, $$, esc, baht, region, icon, t, applyLanguage, toast, modal };
+  return { store, $, $$, esc, baht, region, icon, t, applyLanguage, toast, modal, showSession };
 })();

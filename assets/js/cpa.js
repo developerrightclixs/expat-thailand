@@ -27,6 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
       $('#booking-error').textContent = 'Please choose a date and time and enter a sample name.';
       return;
     }
+    if (booking.date < iso(tomorrow)) {
+      $('#booking-error').textContent = 'Please choose a date from tomorrow onwards.';
+      return;
+    }
     $('#booking-error').textContent = '';
     store.set('bookings', [booking].concat(store.get('bookings', [])).slice(0, 20));
     modal(`<div class="ex-center"><div class="ex-success">✓</div><h3>Appointment requested</h3>

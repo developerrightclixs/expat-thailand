@@ -7,6 +7,9 @@
 <title>Master (HQ) dashboard — Expat Thailand</title>
 <meta name="description" content="Expat Thailand prototype with sample data.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>EXAuth.guard('hq.dashboard');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -19,12 +22,12 @@
   <aside class="ex-side">
     <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="34" height="34">Expat <em>Thailand</em></a>
     <nav aria-label="Dashboard">
-      <a href="dashboard-analytics.html" data-page="analytics"><span data-icon="globe"></span>Website statistics</a>
-      <a href="dashboard-hq.html" data-page="hq" aria-current="page"><span data-icon="chart"></span>Master (HQ)</a>
+      <a href="dashboard-analytics.html" data-page="analytics" data-perm="analytics.view"><span data-icon="globe"></span>Website statistics</a>
+      <a href="dashboard-hq.html" data-page="hq" aria-current="page" data-perm="hq.dashboard"><span data-icon="chart"></span>Master (HQ)</a>
       <a href="dashboard-director.html" data-page="director"><span data-icon="user"></span>Regional Director</a>
       <a href="index.html"><span data-icon="home"></span>View website</a>
     </nav>
-    <p class="ex-side__note">Sample data for a year-one scenario. Not a forecast.<br><button type="button" class="ex-linkbtn" data-reset>Reset demo</button></p>
+    <p class="ex-side__note"><span class="ex-session"></span><br><br>Sample data for a year-one scenario. Not a forecast.<br><button type="button" class="ex-linkbtn" data-reset>Reset demo</button></p>
   </aside>
   <div class="ex-main">
     <main id="main">
@@ -40,20 +43,52 @@
   <section class="ex-box"><h2>Income by source</h2><p>Selected period</p><div id="by-source"></div></section>
 </div>
 <section class="ex-box">
-  <h2>Each person's share</h2><p>Selected period, calculated from the revenue split below</p>
+  <h2>Members by region</h2><p>At the end of the selected period, including demo sign-ups made in this browser</p>
+  <div class="ex-cols ex-cols--even" style="margin:0">
+    <div id="members-chart"></div>
+    <div class="ex-table-wrap" id="members-table"></div>
+  </div>
+</section>
+<section class="ex-box">
+  <h2>Each person's share</h2><p>Selected period, calculated from the revenue split below. Amounts are whole baht and add up to gross income.</p>
   <div class="ex-table-wrap" id="people"></div>
+</section>
+<section class="ex-box">
+  <div class="ex-top" style="margin-bottom:10px"><div><h2>Individual share statement</h2><p>How one party's share is worked out, month by month</p></div>
+    <select class="ex-input" id="payee" aria-label="Payee"></select></div>
+  <p id="statement-rates"></p>
+  <div class="ex-table-wrap" id="statement"></div>
 </section>
 <div class="ex-cols ex-cols--even">
   <section class="ex-box">
-    <h2>Revenue split (illustrative)</h2><p>Change a percentage to see every share recalculate. These are not agreed terms.</p>
+    <h2>Revenue split (illustrative)</h2><p>Shares recalculate once each column totals 100%. These are not agreed terms.</p>
     <div class="ex-table-wrap ex-split-edit" id="split"></div>
     <p class="ex-error" id="split-error" role="alert"></p>
+    <p class="ex-success-text" id="split-ok" role="status"></p>
   </section>
   <section class="ex-box">
     <h2>Franchise structure</h2><p>Parent licence → Master → District → Regional Director</p>
     <div id="tree"></div>
   </section>
 </div>
+<section class="ex-box ex-noprint">
+  <h2>Reports and export</h2><p>CSV files open in Excel. They use the selected period and contain sample data. No money is transferred.</p>
+  <div class="ex-row">
+    <button type="button" class="ex-btn ex-btn--sm" data-export="income">Income by region (CSV)</button>
+    <button type="button" class="ex-btn ex-btn--sm" data-export="shares">Revenue shares (CSV)</button>
+    <button type="button" class="ex-btn ex-btn--sm" data-export="members">Members by region (CSV)</button>
+    <button type="button" class="ex-btn ex-btn--sm" data-export="statement">Selected statement (CSV)</button>
+    <button type="button" class="ex-btn ex-btn--sm ex-btn--ghost" id="print">Print / save as PDF</button>
+  </div>
+</section>
+<section class="ex-box ex-noprint">
+  <h2>Member video review</h2><p>Videos submitted in this browser. Only approved videos are shown to other members.</p>
+  <div class="ex-table-wrap" id="review"></div>
+</section>
+<section class="ex-box ex-noprint">
+  <h2>Repatriation assistance requests</h2><p>Demo requests made in this browser tab. Who may see these needs client confirmation.</p>
+  <div class="ex-table-wrap" id="charity-requests"></div>
+</section>
     </main>
     <footer class="ex-admin-footer">
       <span>© 2026 Expat International, LLC · Prototype, sample data only</span>
@@ -62,11 +97,14 @@
   </div>
 </div>
 
-<script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/ledger.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/forms.js"></script>
+<script src="assets/js/video-store.js"></script>
+<script src="assets/js/charity.js"></script>
 <script src="assets/js/hq.js"></script>
 </body>
 </html>

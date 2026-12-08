@@ -84,3 +84,9 @@ details.ex-data summary { cursor: pointer; font-weight: 700; color: var(--ex-sec
 }
 
 @media (min-width: 801px) { .ex-shell { background: linear-gradient(90deg, #082a35 248px, transparent 248px); } }
+
+@media print {
+  .ex-side, .ex-noprint, .ex-admin-footer button, .ex-toast, #update-form, .ex-top .ex-input { display: none !important; }
+  .ex-shell { display: block; background: none; }
+  .ex-box, .ex-kpi { break-inside: avoid; }
+}

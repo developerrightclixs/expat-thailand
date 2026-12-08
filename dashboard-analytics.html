@@ -7,6 +7,9 @@
 <title>Website statistics — Expat Thailand</title>
 <meta name="description" content="Expat Thailand prototype with sample data.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>EXAuth.guard('analytics.view');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -19,18 +22,19 @@
   <aside class="ex-side">
     <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="34" height="34">Expat <em>Thailand</em></a>
     <nav aria-label="Dashboard">
-      <a href="dashboard-analytics.html" data-page="analytics" aria-current="page"><span data-icon="globe"></span>Website statistics</a>
-      <a href="dashboard-hq.html" data-page="hq"><span data-icon="chart"></span>Master (HQ)</a>
+      <a href="dashboard-analytics.html" data-page="analytics" aria-current="page" data-perm="analytics.view"><span data-icon="globe"></span>Website statistics</a>
+      <a href="dashboard-hq.html" data-page="hq" data-perm="hq.dashboard"><span data-icon="chart"></span>Master (HQ)</a>
       <a href="dashboard-director.html" data-page="director"><span data-icon="user"></span>Regional Director</a>
       <a href="index.html"><span data-icon="home"></span>View website</a>
     </nav>
-    <p class="ex-side__note">Sample data for a year-one scenario. Not a forecast.<br><button type="button" class="ex-linkbtn" data-reset>Reset demo</button></p>
+    <p class="ex-side__note"><span class="ex-session"></span><br><br>Sample data for a year-one scenario. Not a forecast.<br><button type="button" class="ex-linkbtn" data-reset>Reset demo</button></p>
   </aside>
   <div class="ex-main">
     <main id="main">
 
 <div class="ex-top">
   <div><h1>Website statistics</h1><p>Sample year one, all regions and languages.</p></div>
+  <button type="button" class="ex-btn ex-btn--sm ex-noprint" id="export">Download statistics (CSV)</button>
 </div>
 <div class="ex-kpis" id="kpis"></div>
 <div class="ex-cols">
@@ -54,10 +58,10 @@
   </div>
 </div>
 
-<script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/charts.js"></script>
+<script src="assets/js/reports.js"></script>
 <script src="assets/js/analytics.js"></script>
 </body>
 </html>

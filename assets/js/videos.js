@@ -18,4 +18,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.closest('[data-soon]')) { e.preventDefault(); toast('This video is a placeholder. Open "Cost of living in Hua Hin" for the sample.'); }
   });
   draw('All');
+
+  const auth = window.EXAuth;
+  let refresh = null;
+  if (auth.can('members.view')) refresh = window.EXMemberVideos.mount($('#member-videos'));
+  else $('#member-videos').innerHTML = '<p>Sign in as a member to watch member videos. <a href="login.html?reason=signin&next=videos.html">Sign in (demo)</a></p>';
+  $('#submit-video').addEventListener('click', () => {
+    if (auth.can('videos.submit')) window.EXVideoStore.openForm(refresh);
+    else if (auth.session()) toast('Only paid members can submit videos.');
+    else location.href = auth.loginUrl('signin', 'videos.html');
+  });
 });

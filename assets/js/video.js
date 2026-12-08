@@ -78,6 +78,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (b) { state.time = Number(b.dataset.seek) * SEG; state.adSeen = true; $('#ad').hidden = true; draw(true); }
   });
 
+  function seek(seconds) {
+    state.time = Math.min(Math.max(seconds, 0), total);
+    state.adSeen = true;
+    $('#ad').hidden = true;
+    draw(true);
+  }
+  $('#seek').addEventListener('click', (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    if (e.clientX) seek(((e.clientX - box.left) / box.width) * total);
+  });
+  $('#seek').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); seek(state.time + SEG); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); seek(state.time - SEG); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state.playing) pause(); });
+
   transcript();
   draw();
 });

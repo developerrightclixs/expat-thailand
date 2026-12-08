@@ -7,6 +7,8 @@
 <title>Expat Philippines — preview site</title>
 <meta name="description" content="Expat Thailand prototype with sample data.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -18,22 +20,23 @@
 <div class="ex-demo-bar">
   <div class="ex-container">
     <span>Investor prototype — all people, listings and figures are sample data. Nothing is sent or charged.</span>
+    <span class="ex-session"></span>
     <a href="presentation.html">View investor presentation →</a>
   </div>
 </div>
 <header class="ex-header">
   <div class="ex-container ex-header__in">
-    <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Thailand</em></a>
+    <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Philippines</em></a>
     <nav class="ex-nav" aria-label="Main">
-      <a href="index.html" data-page="home" data-i18n="nav.home">Home</a>
-      <a href="membership.html" data-page="membership" data-i18n="nav.membership">Membership</a>
-      <a href="members.html" data-page="members" data-i18n="nav.members">Members Area</a>
-      <a href="videos.html" data-page="videos" data-i18n="nav.videos">Videos</a>
-      <a href="cpa.html" data-page="cpa" data-i18n="nav.cpa">CPA-Thailand</a>
-      <a href="login.html" data-page="login" data-i18n="nav.dash">Team login</a>
+      <a href="#regions">Regions</a>
+      <a href="#membership">Membership</a>
+      <a href="#members">Members Area</a>
+      <a href="#videos">Videos</a>
+      <a href="#cpa">CPA-Philippines</a>
+      <a href="index.html">Expat Thailand</a>
     </nav>
     <select class="ex-lang" aria-label="Language"></select>
-    <a class="ex-btn ex-btn--sm ex-header__cta" href="membership.html" data-i18n="nav.join">Join now</a>
+    <a class="ex-btn ex-btn--sm ex-header__cta" href="#membership">Membership</a>
     <button type="button" class="ex-burger" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -51,7 +54,7 @@
     </div>
   </div>
 </section>
-<section class="ex-section">
+<section class="ex-section" id="regions">
   <div class="ex-container">
     <div class="ex-head">
       <span class="ex-eyebrow">www.Expat-Philippines.org</span>
@@ -84,11 +87,49 @@
     </div>
   </div>
 </section>
+
+<section class="ex-section ex-section--soft" id="membership">
+  <div class="ex-container">
+    <div class="ex-head"><span class="ex-eyebrow">Membership</span><h2>The same plans, priced locally</h2><p>Prices in Philippine peso (PHP) have not been set. Thailand's plans are the model.</p></div>
+    <div class="ex-grid ex-grid--3">
+      <article class="ex-card"><h3>Free trial</h3><p>2 months. Preview of the Members Area.</p><p><strong>No charge</strong></p></article>
+      <article class="ex-card"><h3>6 months</h3><p>Full Members Area access.</p><p><strong>Price to be confirmed</strong></p></article>
+      <article class="ex-card"><h3>12 months + 2 free</h3><p>Full access for the extended term.</p><p><strong>Price to be confirmed</strong></p></article>
+    </div>
+    <p class="ex-mt"><button type="button" class="ex-btn" data-toast="Expat Philippines signup opens in a later phase.">Register interest</button></p>
+  </div>
+</section>
+<section class="ex-section" id="members">
+  <div class="ex-container">
+    <div class="ex-head"><span class="ex-eyebrow">Members Area</span><h2>What members will find</h2></div>
+    <div class="ex-grid ex-grid--4">
+      <div class="ex-card"><span class="ex-icon" data-icon="home"></span><h3>Rentals</h3><p>Condos and houses by city.</p></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="tool"></span><h3>Local services</h3><p>Professional and trade services.</p></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="tag"></span><h3>Classifieds</h3><p>Buy, sell and trade.</p></div>
+      <div class="ex-card"><span class="ex-icon" data-icon="paw"></span><h3>Pets &amp; vets</h3><p>Clinics and pet care.</p></div>
+    </div>
+    <label class="ex-field ex-mt" style="max-width:320px"><span class="ex-label">City of interest</span><select class="ex-input"><option>Manila</option><option>Cebu</option><option>Davao</option></select></label>
+  </div>
+</section>
+<section class="ex-section ex-section--soft" id="videos">
+  <div class="ex-container ex-split">
+    <div class="ex-media"><img src="assets/img/photos/hero-philippines.jpg" alt="Philippines scenery"></div>
+    <div><span class="ex-eyebrow">Video library</span><h2>Captioned local videos</h2><p>Philippines videos have not been produced yet. The sample player on the Thailand site shows the format.</p><a class="ex-btn" href="video.html">Watch the Thailand sample</a></div>
+  </div>
+</section>
+<section class="ex-section ex-section--tint" id="cpa">
+  <div class="ex-container ex-center">
+    <span class="ex-eyebrow">www.CPA-Philippines.org</span>
+    <h2>CPA-Philippines: in-home wellness visits</h2>
+    <p>Planned as the connected service, subject to local licensing. Not a substitute for medical care.</p>
+    <a class="ex-btn" href="cpa.html">See the CPA-Thailand model</a>
+  </div>
+</section>
 </main>
 <footer class="ex-footer">
   <div class="ex-container ex-footer__grid">
     <div>
-      <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Thailand</em></a>
+      <a class="ex-logo" href="index.html"><img src="assets/img/favicon.svg" alt="" width="36" height="36">Expat <em>Philippines</em></a>
       <p data-i18n="footer.about">A multilingual hub for longer-stay foreign residents in Thailand.</p>
     </div>
     <div>
@@ -129,7 +170,6 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/core.js"></script>
 </body>
